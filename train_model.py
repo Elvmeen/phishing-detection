@@ -1,4 +1,5 @@
 """Train and evaluate the local phishing URL classifier."""
+import os
 from pathlib import Path
 import joblib
 import pandas as pd
@@ -9,7 +10,8 @@ from features import extract_features
 
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "urls.csv"
-MODEL_PATH = ROOT / "model.joblib"
+# Vercel's deployed source directory is read-only. Its /tmp directory is writable.
+MODEL_PATH = Path("/tmp/phishing_model.joblib") if os.environ.get("VERCEL") else ROOT / "model.joblib"
 FEATURE_NAMES = list(extract_features("https://example.com").keys())
 
 
@@ -42,6 +44,7 @@ def train(save=True):
         "test_size": int(len(y_test)),
     }
     if save:
+        MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
         joblib.dump({"model": model, "feature_names": FEATURE_NAMES, "metrics": metrics}, MODEL_PATH)
     return model, metrics
 
