@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Check suspicious URLs with a lightweight machine-learning phishing detector.">
+  <title>PhishGuard — URL Safety Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <nav class="nav"><a class="brand" href="/"><span class="brand-mark">P</span><span>Phish<span class="brand-accent">Guard</span></span></a><span class="nav-tag"><i></i> LOCAL ML ENGINE</span></nav>
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> MACHINE-LEARNING SECURITY TOOL</div>
+        <h1>Don't take the bait.<br><span>Check the link first.</span></h1>
+        <p class="hero-copy">Inspect a URL for common phishing patterns with a lightweight machine-learning model. No account. No paid AI API. No data sent to an external AI service.</p>
+      </section>
+      <section class="checker card">
+        <div class="card-heading"><div><span class="step">01 / URL INSPECTION</span><h2>Paste a link to check</h2></div><span class="shield">⌑</span></div>
+        <form id="check-form">
+          <label for="url-input">WEBSITE ADDRESS</label>
+          <div class="input-wrap"><span class="input-icon">↗</span><input id="url-input" name="url" type="text" placeholder="https://example.com/login" autocomplete="url" required maxlength="2048"><button id="check-button" type="submit">Analyse URL <span>→</span></button></div>
+          <div class="input-hint"><span>↳</span> You can enter a URL with or without https://</div>
+        </form>
+        <div id="result" class="result hidden" aria-live="polite"></div>
+      </section>
+      <section class="below-grid">
+        <article class="info-card"><span class="mini-label">WHAT IT CHECKS</span><h3>Signals, not guesswork.</h3><p>The model examines URL length, hostname structure, suspicious words, IP addresses, unusual symbols, subdomains, and other lexical patterns.</p><div class="chips"><span>URL structure</span><span>Domain signals</span><span>Random Forest</span></div></article>
+        <article class="info-card stats-card"><span class="mini-label">MODEL SNAPSHOT</span><div class="stat-row"><div><strong>{{ metrics.dataset_size }}</strong><small>sample URLs</small></div><div><strong>{{ '%.1f'|format(metrics.accuracy * 100) }}%</strong><small>hold-out accuracy</small></div></div><p>Measured on a small educational sample. These figures are not a measure of real-world detection performance.</p></article>
+      </section>
+      <section class="disclaimer"><span>ⓘ</span><p><strong>Important:</strong> This is an educational prototype. A legitimate-looking URL can still be malicious, and a suspicious-looking URL can be safe. Never rely on this result alone before sharing sensitive information.</p></section>
+    </main>
+    <footer><span>PHISHGUARD <b>·</b> EDUCATIONAL PROJECT</span><span>Built with Python + scikit-learn</span></footer>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
